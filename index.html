@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f2adc3">
+  <meta name="description" content="用互動校園圖探索國立臺灣科技大學的 33 個建築與地點。">
+  <title>臺科校園散步圖 — Taiwan Tech Campus Guide</title>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <div class="page-wrap">
+    <header class="masthead">
+      <a class="brand" href="#home" aria-label="臺科校園散步圖首頁" data-home-link>
+        <span class="brand-mark" aria-hidden="true">臺</span>
+        <span class="brand-name"><strong data-copy="brandName">臺科校園散步圖</strong><small data-copy="brandCaption">校園地圖與地點介紹</small></span>
+      </a>
+      <div class="header-actions">
+        <nav class="main-nav" aria-label="Main navigation">
+          <button class="nav-button is-active" type="button" data-page="home" aria-current="page"></button>
+          <button class="nav-button" type="button" data-page="map"></button>
+          <button class="nav-button" type="button" data-page="places"></button>
+        </nav>
+        <button class="language-button" id="language-toggle" type="button" aria-label="Switch language">English <span aria-hidden="true">✳</span></button>
+      </div>
+    </header>
+
+    <main class="app-main">
+      <section class="page-view home-view is-active" id="page-home" aria-labelledby="hero-title">
+        <div class="home-hero">
+          <div class="hero-copy">
+            <p class="hero-kicker" data-copy="heroKicker">從熟悉的校園，走出一條新路。</p>
+            <h1 id="hero-title"><span data-copy="titleLineOne">臺科大</span><br><span data-copy="titleLineTwo">校園散步圖</span></h1>
+            <p class="hero-intro" data-copy="heroIntro">點開一棟大樓，看看裡面有哪些單位與空間。從熟悉的地方開始，重新逛逛臺科大。</p>
+            <button class="start-button" type="button" data-page="map"><span data-copy="startButton">開始看地圖</span><span class="button-spark" aria-hidden="true">✳</span></button>
+            <p class="hero-note" data-copy="heroNote">大樓、宿舍、餐廳和校園設施都在這張圖裡。</p>
+          </div>
+
+          <div class="hero-collage" aria-label="校園地圖局部與散步標記">
+            <div class="map-tape map-tape-top" aria-hidden="true"></div>
+            <figure class="hero-map-scrap">
+              <div class="hero-map-photo">
+                <img src="assets/campus-map-detail.jpg" alt="">
+                <svg class="map-pencil" viewBox="0 0 1000 632" aria-hidden="true">
+                  <path d="M865 548 C760 534 685 485 580 461 C510 445 450 434 374 410" fill="none" stroke="#d94476" stroke-width="8" stroke-linecap="round" stroke-dasharray="2 17"/>
+                  <path d="M397 394 L370 408 L393 427" fill="none" stroke="#d94476" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+                <span class="map-point map-point-t4">T4</span>
+                <span class="map-point map-point-library" data-copy="libraryPin">圖書館</span>
+              </div>
+              <figcaption class="hero-map-caption">
+                <span class="caption-spark" aria-hidden="true">✳</span>
+                <strong data-copy="mapCallout">從 T4 開始逛</strong>
+                <small data-copy="mapCalloutNote">再跟著好奇心，走到下一站。</small>
+              </figcaption>
+            </figure>
+            <span class="map-margin-note" data-copy="mapMarginNote">校園一角</span>
+          </div>
+        </div>
+
+        <section class="home-shortcuts" aria-labelledby="shortcuts-title">
+          <div class="shortcut-heading">
+            <h2 id="shortcuts-title" data-copy="shortcutsTitle">從哪裡開始？</h2>
+            <button class="text-link" type="button" data-page="places"><span data-copy="allPlacesLink">瀏覽全部地點</span><span aria-hidden="true">↗</span></button>
+          </div>
+          <div class="home-category-grid">
+            <button class="category-tile tile-admin" type="button" data-home-filter="admin">
+              <span class="tile-symbol" aria-hidden="true">⌂</span>
+              <span class="tile-name" data-home-category="admin">行政</span>
+              <span class="tile-count" id="count-admin"></span>
+            </button>
+            <button class="category-tile tile-academic" type="button" data-home-filter="academic">
+              <span class="tile-symbol" aria-hidden="true">✎</span>
+              <span class="tile-name" data-home-category="academic">教學研究</span>
+              <span class="tile-count" id="count-academic"></span>
+            </button>
+            <button class="category-tile tile-public" type="button" data-home-filter="public">
+              <span class="tile-symbol" aria-hidden="true">✿</span>
+              <span class="tile-name" data-home-category="public">生活設施</span>
+              <span class="tile-count" id="count-public"></span>
+            </button>
+            <button class="category-tile tile-living" type="button" data-home-filter="living">
+              <span class="tile-symbol" aria-hidden="true">⌂</span>
+              <span class="tile-name" data-home-category="living">住宿</span>
+              <span class="tile-count" id="count-living"></span>
+            </button>
+          </div>
+        </section>
+      </section>
+
+      <section class="page-view map-view" id="page-map" aria-labelledby="map-page-title" hidden>
+        <div class="page-heading">
+          <div>
+            <p class="section-kicker" data-copy="mapPageKicker">校園地圖</p>
+            <h1 id="map-page-title" data-copy="mapPageTitle">點一個編號，看看這裡。</h1>
+          </div>
+          <button class="text-link" type="button" data-page="places"><span data-copy="openIndexLink">改用地點索引</span><span aria-hidden="true">↗</span></button>
+        </div>
+
+        <div class="map-content">
+          <aside class="directory-panel" aria-label="Campus directory">
+            <div class="directory-top">
+              <span class="directory-label" data-copy="directoryLabel">地點一覽</span>
+              <button class="quiet-button" type="button" data-page="places" data-copy="allPlacesLink">瀏覽全部地點</button>
+            </div>
+            <label class="search-box">
+              <span class="sr-only" data-copy="searchLabel">搜尋校園地點</span>
+              <span class="search-icon" aria-hidden="true">⌕</span>
+              <input id="place-search" type="search" autocomplete="off" data-placeholder="searchPlaceholder" placeholder="搜尋大樓、代碼或單位">
+              <kbd>Ctrl / ⌘ K</kbd>
+            </label>
+            <div class="filters map-filters" role="group" aria-label="Filter locations">
+              <button class="filter-button is-active" type="button" data-filter="all"></button>
+              <button class="filter-button" type="button" data-filter="admin"></button>
+              <button class="filter-button" type="button" data-filter="academic"></button>
+              <button class="filter-button" type="button" data-filter="public"></button>
+              <button class="filter-button" type="button" data-filter="living"></button>
+            </div>
+            <div class="result-line"><span id="result-count" aria-live="polite"></span></div>
+            <ol class="place-list" id="place-list"></ol>
+            <div class="directory-note"><span class="note-star" aria-hidden="true">✳</span><span data-copy="directoryNote">依官方校園圖的編號整理。</span></div>
+          </aside>
+
+          <section class="map-panel" aria-label="Interactive campus map">
+            <div class="map-panel-top">
+              <span class="map-panel-title"><span class="map-live-dot" aria-hidden="true"></span><span data-copy="mapLabel">校園平面配置圖</span></span>
+              <span class="map-panel-meta" data-copy="mapMeta">點選圖上的編號，查看地點介紹</span>
+            </div>
+            <div class="map-stage">
+              <div class="map-frame" id="map-frame">
+                <img class="campus-map" id="campus-map" src="assets/taiwan-tech-campus-map.jpg" alt="臺科大校園平面配置圖，標示 33 個建築和公共空間。">
+                <div class="hotspot-layer" id="hotspot-layer" aria-label="Map locations"></div>
+                <article class="info-card" id="info-card" aria-live="polite" aria-label="Building information" hidden>
+                  <div class="info-card-top">
+                    <span class="info-number" id="info-number"></span>
+                    <span class="info-category" id="info-category"></span>
+                    <button class="info-close" id="info-close" type="button" aria-label="Close information">×</button>
+                  </div>
+                  <h3 id="info-title"></h3>
+                  <p class="info-code" id="info-code"></p>
+                  <p class="info-description" id="info-description"></p>
+                  <div class="info-divider"><span data-copy="insideLabel">主要單位與設施</span><span aria-hidden="true">✳</span></div>
+                  <ul class="info-features" id="info-features"></ul>
+                  <a class="info-source" href="https://www.ntust.edu.tw/p/404-1000-88778.php?Lang=zh-tw" target="_blank" rel="noreferrer"><span data-copy="officialDetails">校方配置說明</span><span aria-hidden="true">↗</span></a>
+                </article>
+              </div>
+            </div>
+            <div class="map-caption">
+              <span class="map-caption-mark" aria-hidden="true">✳</span>
+              <p><span data-copy="mapSource">地圖來源：國立臺灣科技大學官方校內配置圖</span><a href="https://www.ntust.edu.tw/p/412-1000-102.php?Lang=zh-tw" target="_blank" rel="noreferrer" data-copy="sourceLink">查看原始地圖</a></p>
+            </div>
+          </section>
+        </div>
+      </section>
+
+      <section class="page-view places-view" id="page-places" aria-labelledby="places-page-title" hidden>
+        <div class="page-heading places-heading">
+          <div>
+            <p class="section-kicker" data-copy="indexKicker">校園地點索引</p>
+            <h1 id="places-page-title" data-copy="indexTitle">挑一個地方，開始散步。</h1>
+          </div>
+          <button class="text-link" type="button" data-page="map"><span data-copy="backToMap">回到校園地圖</span><span aria-hidden="true">↗</span></button>
+        </div>
+
+        <div class="index-toolbar">
+          <label class="search-box index-search-box">
+            <span class="sr-only" data-copy="searchLabel">搜尋校園地點</span>
+            <span class="search-icon" aria-hidden="true">⌕</span>
+            <input id="index-search" type="search" autocomplete="off" data-placeholder="searchPlaceholder" placeholder="搜尋大樓、代碼或單位">
+          </label>
+          <div class="filters tile-filters" role="group" aria-label="Filter locations">
+            <button class="filter-button is-active" type="button" data-filter="all"></button>
+            <button class="filter-button" type="button" data-filter="admin"></button>
+            <button class="filter-button" type="button" data-filter="academic"></button>
+            <button class="filter-button" type="button" data-filter="public"></button>
+            <button class="filter-button" type="button" data-filter="living"></button>
+          </div>
+          <span class="index-count" id="index-count" aria-live="polite"></span>
+        </div>
+
+        <div class="place-grid" id="place-grid"></div>
+        <div class="pagination" aria-label="Directory pages">
+          <button class="page-arrow" id="page-prev" type="button" aria-label="Previous page">←</button>
+          <span id="page-status"></span>
+          <button class="page-arrow" id="page-next" type="button" aria-label="Next page">→</button>
+        </div>
+      </section>
+    </main>
+  </div>
+</body>
+</html>
